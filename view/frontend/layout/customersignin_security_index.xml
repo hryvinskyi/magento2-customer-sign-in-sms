@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="customer.signin.security.sections">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="customer.signin.security.sms"
+                   template="Hryvinskyi_CustomerSignInSms::security.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Hryvinskyi\CustomerSignInFrontend\ViewModel\Security</argument>
+                    <argument name="section_view_model" xsi:type="object">Hryvinskyi\CustomerSignInSms\ViewModel\PhoneSection</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

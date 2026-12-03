@@ -1,0 +1,100 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * The page that adds a phone number: the code form once a code was texted, and the number form
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Hryvinskyi\CustomerSignInSms\ViewModel\PhoneSetupPage;
+
+$page = $block->getData('view_model');
+if (!$page instanceof PhoneSetupPage) {
+    return;
+}
+$waitingNumber = $page->getWaitingNumber();
+?>
+<div class="customer-signin-sms-setup">
+    <?php if ($waitingNumber !== null): ?>
+        <form class="form customer-signin-sms-confirm"
+              method="post"
+              action="<?= $escaper->escapeUrl($block->getUrl('customersignin/sms/confirmsetup')) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <fieldset class="fieldset">
+                <legend class="legend">
+                    <span><?= $escaper->escapeHtml(__('Enter the code we sent to %1.', $waitingNumber)) ?></span>
+                </legend>
+                <div class="field required">
+                    <label class="label" for="customer-signin-sms-setup-code">
+                        <span><?= $escaper->escapeHtml(__('Code')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input type="text"
+                               name="code"
+                               id="customer-signin-sms-setup-code"
+                               class="input-text"
+                               inputmode="numeric"
+                               autocomplete="one-time-code"
+                               pattern="[0-9]*"
+                               maxlength="6"
+                               required>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="actions-toolbar">
+                <div class="primary">
+                    <button type="submit" class="action primary">
+                        <span><?= $escaper->escapeHtml(__('Add phone number')) ?></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    <?php endif; ?>
+
+    <form class="form customer-signin-sms-phone"
+          method="post"
+          action="<?= $escaper->escapeUrl($block->getUrl('customersignin/sms/sendsetup')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <fieldset class="fieldset">
+            <legend class="legend">
+                <span><?= $escaper->escapeHtml(
+                    $waitingNumber === null ? __('Add a phone number') : __('Use another number')
+                ) ?></span>
+            </legend>
+            <p class="field note">
+                <?= $escaper->escapeHtml(__(
+                    'When you sign in with your password, we will text a code to this number to finish signing in.'
+                )) ?>
+            </p>
+            <div class="field required">
+                <label class="label" for="customer-signin-sms-phone">
+                    <span><?= $escaper->escapeHtml(__('Phone number')) ?></span>
+                </label>
+                <div class="control">
+                    <input type="tel"
+                           name="phone"
+                           id="customer-signin-sms-phone"
+                           class="input-text"
+                           autocomplete="tel"
+                           required>
+                    <div class="note">
+                        <?= $escaper->escapeHtml(__('Include the country code, for example +45 12 34 56 78.')) ?>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button type="submit" class="action <?= $waitingNumber === null ? 'primary' : 'secondary' ?>">
+                    <span><?= $escaper->escapeHtml(__('Send code')) ?></span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

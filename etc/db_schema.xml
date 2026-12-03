@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="hryvinskyi_customer_sign_in_sms" resource="default" engine="innodb"
+           comment="Phone number of each text message sign-in factor">
+        <column xsi:type="int" name="factor_id" unsigned="true" nullable="false" identity="false"
+                comment="Factor the number belongs to"/>
+        <column xsi:type="varchar" name="phone" nullable="false" length="16" comment="Phone number in E.164"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="factor_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_4E0D24BEA8CC85BE0826995CDA3B3713"
+                    table="hryvinskyi_customer_sign_in_sms" column="factor_id"
+                    referenceTable="hryvinskyi_customer_sign_in_factor" referenceColumn="factor_id"
+                    onDelete="CASCADE"/>
+    </table>
+</schema>

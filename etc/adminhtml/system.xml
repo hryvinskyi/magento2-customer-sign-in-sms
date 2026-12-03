@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="customer_sign_in">
+            <group id="sms" translate="label" sortOrder="50" showInDefault="1" showInWebsite="1">
+                <label>Text Message</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" canRestore="1">
+                    <label>Enabled</label>
+                    <comment>Lets customers add a phone number and finish signing in with a code sent by text message. Switch it on only after choosing a transport that delivers text messages under Text Messages. Customers who already added a phone keep using it when this is off.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="code_lifetime" translate="label comment" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" canRestore="1">
+                    <label>Code Lifetime (minutes)</label>
+                    <comment>How long a code sent by text message works.</comment>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

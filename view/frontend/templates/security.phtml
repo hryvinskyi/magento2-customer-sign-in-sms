@@ -1,0 +1,74 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * The text message section of Sign-in & Security: the customer's phone with its remove form, or the link that adds
+ * one while the method is switched on
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Hryvinskyi\CustomerSignInFrontend\ViewModel\Security;
+use Hryvinskyi\CustomerSignInSms\ViewModel\PhoneSection;
+
+$security = $block->getData('view_model');
+$section = $block->getData('section_view_model');
+if (!$security instanceof Security || !$section instanceof PhoneSection) {
+    return;
+}
+$phones = $security->getFactorsOfMethod($section->getMethodCode());
+if ($phones === [] && !$section->canAdd()) {
+    return;
+}
+?>
+<div class="block customer-signin-security-sms">
+    <div class="block-title">
+        <strong><?= $escaper->escapeHtml(__('Text message')) ?></strong>
+    </div>
+    <div class="block-content">
+        <?php if ($phones === []): ?>
+            <p>
+                <?= $escaper->escapeHtml(__(
+                    'Finish signing in with a code we text to your phone after you enter your password.'
+                )) ?>
+            </p>
+            <div class="actions-toolbar">
+                <div class="primary">
+                    <a class="action primary"
+                       href="<?= $escaper->escapeUrl($block->getUrl('customersignin/sms/setup')) ?>">
+                        <span><?= $escaper->escapeHtml(__('Add a phone number')) ?></span>
+                    </a>
+                </div>
+            </div>
+        <?php endif; ?>
+        <?php foreach ($phones as $phone): ?>
+            <form class="form customer-signin-sms-remove"
+                  method="post"
+                  action="<?= $escaper->escapeUrl($security->getRemoveUrl()) ?>">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($security->getFormKey()) ?>">
+                <input type="hidden" name="factor_id" value="<?= (int)$phone->getFactorId() ?>">
+                <p>
+                    <strong><?= $escaper->escapeHtml($phone->getLabel()) ?></strong>
+                    <span class="customer-signin-sms-added">
+                        <?= $escaper->escapeHtml(__(
+                            'Added on %1',
+                            $block->formatDate($phone->getCreatedAt(), \IntlDateFormatter::MEDIUM)
+                        )) ?>
+                    </span>
+                </p>
+                <div class="actions-toolbar">
+                    <div class="secondary">
+                        <button type="submit" class="action">
+                            <span><?= $escaper->escapeHtml(__('Remove')) ?></span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        <?php endforeach; ?>
+    </div>
+</div>

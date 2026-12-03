@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Hryvinskyi\CustomerSignInSms\Model\SmsSettingsInterface"
+                type="Hryvinskyi\CustomerSignInSms\Model\SmsSettings"/>
+    <preference for="Hryvinskyi\CustomerSignInSms\Model\CurrentStoreInterface"
+                type="Hryvinskyi\CustomerSignInSms\Model\CurrentStore"/>
+    <preference for="Hryvinskyi\CustomerSignInSms\Model\ClientAddressInterface"
+                type="Hryvinskyi\CustomerSignInSms\Model\RemoteClientAddress"/>
+    <preference for="Hryvinskyi\CustomerSignInSms\Model\CodeTexterInterface"
+                type="Hryvinskyi\CustomerSignInSms\Model\CodeTexter"/>
+    <preference for="Hryvinskyi\CustomerSignInSms\Model\SetupChallengesInterface"
+                type="Hryvinskyi\CustomerSignInSms\Model\CustomerSessionChallenges"/>
+    <preference for="Hryvinskyi\CustomerSignInSms\Model\SignInChallengesInterface"
+                type="Hryvinskyi\CustomerSignInSms\Model\CustomerSessionChallenges"/>
+    <preference for="Hryvinskyi\CustomerSignInSms\Model\PhoneStoreInterface"
+                type="Hryvinskyi\CustomerSignInSms\Model\ResourceModel\PhoneStore"/>
+    <preference for="Hryvinskyi\CustomerSignInSms\Model\PhoneWriterFactoryInterface"
+                type="Hryvinskyi\CustomerSignInSms\Model\PhoneWriterFactoryAdapter"/>
+
+    <!-- Methods join the pool only from a global di.xml: an area di.xml naming this argument replaces the list. -->
+    <type name="Hryvinskyi\CustomerSignIn\Model\MethodPool">
+        <arguments>
+            <argument name="methods" xsi:type="array">
+                <item name="sms" xsi:type="object">Hryvinskyi\CustomerSignInSms\Model\SmsMethod</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Hryvinskyi\CustomerSignInSms\Model\CustomerSessionChallenges">
+        <arguments>
+            <argument name="session" xsi:type="object">Magento\Customer\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Hryvinskyi\CustomerSignInSms\Model\SignedInCustomer">
+        <arguments>
+            <argument name="session" xsi:type="object">Magento\Customer\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+</config>

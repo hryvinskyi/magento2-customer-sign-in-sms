@@ -1,0 +1,81 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * The text message part of the second-step page: for each phone of the waiting customer, a button that texts a code
+ * and the form that enters it
+ *
+ * Shown whenever the waiting customer has a phone, whether the method is switched on or not.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Hryvinskyi\CustomerSignInFrontend\ViewModel\Pending;
+use Hryvinskyi\CustomerSignInSms\ViewModel\PhoneSection;
+
+$pending = $block->getData('view_model');
+$section = $block->getData('section_view_model');
+if (!$pending instanceof Pending || !$section instanceof PhoneSection) {
+    return;
+}
+$phones = $pending->getFactorsOfMethod($section->getMethodCode());
+?>
+<?php foreach ($phones as $phone): ?>
+    <?php $fieldId = 'customer-signin-sms-code-' . $phone->getFactorId(); ?>
+    <div class="block customer-signin-verify-sms">
+        <div class="block-title">
+            <strong><?= $escaper->escapeHtml(__('Text message')) ?></strong>
+        </div>
+        <div class="block-content">
+            <form class="form customer-signin-sms-send"
+                  method="post"
+                  action="<?= $escaper->escapeUrl($block->getUrl('customersignin/sms/send')) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="factor_id" value="<?= (int)$phone->getFactorId() ?>">
+                <div class="actions-toolbar">
+                    <div class="primary">
+                        <button type="submit" class="action secondary">
+                            <span><?= $escaper->escapeHtml(__('Send a code to %1', $phone->getLabel())) ?></span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <form class="form customer-signin-sms-verify"
+                  method="post"
+                  action="<?= $escaper->escapeUrl($block->getUrl('customersignin/sms/verify')) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="factor_id" value="<?= (int)$phone->getFactorId() ?>">
+                <fieldset class="fieldset">
+                    <div class="field required">
+                        <label class="label" for="<?= $escaper->escapeHtmlAttr($fieldId) ?>">
+                            <span><?= $escaper->escapeHtml(__('Code from the text message')) ?></span>
+                        </label>
+                        <div class="control">
+                            <input type="text"
+                                   name="code"
+                                   id="<?= $escaper->escapeHtmlAttr($fieldId) ?>"
+                                   class="input-text"
+                                   inputmode="numeric"
+                                   autocomplete="one-time-code"
+                                   pattern="[0-9]*"
+                                   maxlength="6"
+                                   required>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="actions-toolbar">
+                    <div class="primary">
+                        <button type="submit" class="action primary">
+                            <span><?= $escaper->escapeHtml(__('Sign in')) ?></span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+<?php endforeach; ?>

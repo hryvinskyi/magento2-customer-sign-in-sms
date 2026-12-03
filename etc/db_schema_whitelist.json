@@ -1,0 +1,12 @@
+{
+    "hryvinskyi_customer_sign_in_sms": {
+        "column": {
+            "factor_id": true,
+            "phone": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_4E0D24BEA8CC85BE0826995CDA3B3713": true
+        }
+    }
+}
