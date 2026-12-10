@@ -22,6 +22,7 @@
                        showInWebsite="1" canRestore="1">
                     <label>Code Lifetime (minutes)</label>
                     <comment>How long a code sent by text message works.</comment>
+                    <backend_model>Hryvinskyi\CustomerSignIn\Model\Config\Backend\NumberOfOneOrMore</backend_model>
                     <validate>required-entry validate-digits validate-greater-than-zero</validate>
                 </field>
             </group>

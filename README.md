@@ -53,7 +53,7 @@ A wrong code on **Finish signing in** shows that page's own messages, listed in 
 | Setting | Path | Scope | Default | Effect |
 |---|---|---|---|---|
 | **Enabled** | `customer_sign_in/sms/enabled` | Website | `0` (**No**) | Lets customers add a phone. Switch it on only after choosing a transport that delivers text messages under **Text Messages**. |
-| **Code Lifetime (minutes)** | `customer_sign_in/sms/code_lifetime` | Website | `5` | How long a texted code works. |
+| **Code Lifetime (minutes)** | `customer_sign_in/sms/code_lifetime` | Website | `5` | How long a texted code works. A value that is not a whole number of 1 or more written with digits alone (`5m`, ` 5 `, `0`) is refused on save, in the admin and through `bin/magento config:set`; written into `app/etc/env.php` by hand, it gives the default of 5. |
 
 The transport is chosen in **Stores** > **Settings** > **Configuration** > **General** > **Text Messages** > **General** > **Transport** (`sms/general/transport`, default `log`). The README of `hryvinskyi/magento2-sms` describes it and how a module adds a transport.
 
@@ -64,7 +64,7 @@ On that website a customer cannot add a phone: the section is hidden from a cust
 ## Security behaviour
 
 - **Codes.** Six digits, 5 entries each, valid for **Code Lifetime (minutes)**. A code texted for the second step answers only for the phone it was texted to.
-- **Texts per hour.** At most 5 texts to one customer and 20 from one client address in any hour, for adding a phone and for signing in together.
+- **Texts per hour.** At most 5 texts to one customer and 20 from one client address in any hour, for adding a phone and for signing in together. The client's address is the one the header named under **Stores > Configuration > General > Web > Visitor Address > Visitor Address Header** holds, or, with no header named, the one Magento resolves (see `hryvinskyi/magento2-client-address`).
 - **A text that fails.** When the transport cannot send, no code that works is kept, and the customer reads that text messages cannot be sent.
 - **Wrong codes at sign-in.** The attempts and the hourly limit of **Finish signing in** apply (**Second Step Attempts**, **Wrong Second Step Entries per Hour** under **Sign-in Methods** > **General**).
 - **The number.** The full number is stored in E.164 with the phone; the pages, the texts' confirmations and the admin tab show it masked. It is deleted with the phone, and so with the customer.
@@ -81,7 +81,7 @@ On that website a customer cannot add a phone: the section is hidden from a cust
 
 - Magento Open Source or Adobe Commerce 2.4.x with a Luma-based theme. The suite is built and tested on 2.4.9.
 - PHP 8.1 to 8.5.
-- `hryvinskyi/magento2-customer-sign-in-api`, `-customer-sign-in` and `-customer-sign-in-frontend` ^1.0, `hryvinskyi/magento2-sms` ^1.0, `hryvinskyi/magento2-verification-code` ^1.0 and `hryvinskyi/magento2-rate-limit` ^1.1.
+- `hryvinskyi/magento2-customer-sign-in` ^1.1, `-customer-sign-in-api` and `-customer-sign-in-frontend` ^1.0, `hryvinskyi/magento2-sms` ^1.0, `hryvinskyi/magento2-verification-code` ^1.0, `hryvinskyi/magento2-rate-limit` ^1.1 and `hryvinskyi/magento2-client-address` ^1.1.
 - An SMS transport module for `hryvinskyi/magento2-sms`, for production use.
 - The platform's Config, Customer and Store modules.
 
@@ -91,7 +91,7 @@ Run from the Magento root. `hryvinskyi/magento2-customer-sign-in-pack` installs 
 
 ```bash
 composer require hryvinskyi/magento2-customer-sign-in-sms
-bin/magento module:enable Hryvinskyi_Clock Hryvinskyi_RateLimit Hryvinskyi_VerificationCode Hryvinskyi_Sms Hryvinskyi_CustomerSignInApi Hryvinskyi_CustomerSignIn Hryvinskyi_CustomerSignInFrontend Hryvinskyi_CustomerSignInSms
+bin/magento module:enable Hryvinskyi_ClientAddress Hryvinskyi_Clock Hryvinskyi_RateLimit Hryvinskyi_VerificationCode Hryvinskyi_Sms Hryvinskyi_CustomerSignInApi Hryvinskyi_CustomerSignIn Hryvinskyi_CustomerSignInFrontend Hryvinskyi_CustomerSignInSms
 bin/magento setup:upgrade
 bin/magento setup:di:compile  # production mode only
 bin/magento setup:static-content:deploy -f  # production mode only

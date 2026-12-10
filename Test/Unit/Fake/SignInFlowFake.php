@@ -12,6 +12,7 @@ namespace Hryvinskyi\CustomerSignInSms\Test\Unit\Fake;
 use Hryvinskyi\CustomerSignInApi\Api\Data\FactorInterface;
 use Hryvinskyi\CustomerSignInApi\Api\Data\PendingSignInInterface;
 use Hryvinskyi\CustomerSignInApi\Api\Data\SignInOutcomeInterface;
+use Hryvinskyi\CustomerSignInApi\Api\RefusalReason;
 use Hryvinskyi\CustomerSignInApi\Api\SignInFlowInterface;
 
 /**
@@ -114,6 +115,14 @@ class SignInFlowFake implements SignInFlowInterface
     public function pending(): ?PendingSignInInterface
     {
         return $this->pending;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function pendingEndedBy(): ?RefusalReason
+    {
+        return null;
     }
 
     /**

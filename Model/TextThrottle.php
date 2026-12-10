@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CustomerSignInSms\Model;
 
+use Hryvinskyi\ClientAddress\Api\ClientAddressInterface;
 use Hryvinskyi\RateLimit\Api\ClientAddressKeyInterface;
 use Hryvinskyi\RateLimit\Api\Data\RateLimitRuleInterface;
 use Hryvinskyi\RateLimit\Api\RateLimitRuleFactoryInterface;
@@ -55,7 +56,7 @@ class TextThrottle
             && $this->take(
                 self::CLIENT_BUCKET,
                 self::CLIENT_LIMIT,
-                $this->addressKeys->of($this->clientAddress->get())
+                $this->addressKeys->of($this->clientAddress->current())
             );
     }
 

@@ -5,6 +5,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-10
+
+### Changed
+- **Code Lifetime (minutes)** is read by the sign-in engine's rule for number settings
+  (`Hryvinskyi\CustomerSignIn\Api\SettingNumberInterface`), at least 1: a value that is not a whole number of 1 or
+  more written with digits alone (`5m`, ` 5 `, `0`, an empty value), which was read as one minute, is read as the
+  default of 5 minutes. The admin and `bin/magento config:set` refuse such a value on save.
+- Requires `hryvinskyi/magento2-customer-sign-in` ^1.1.
+- The 20 texts a client address may have in an hour are counted by the visitor's address from
+  `hryvinskyi/magento2-client-address` ^1.1: the header the store names under **Stores > Configuration > General >
+  Web > Visitor Address**, or Magento's own resolution when none is named. A visitor who writes a new
+  `X-Forwarded-For` header on each request no longer gets a new allowance each time, on a store that names its
+  proxy's header.
+
+### Removed
+- `Model\ClientAddressInterface` and its implementation `Model\RemoteClientAddress`. The text throttle takes the
+  visitor's address from `Hryvinskyi\ClientAddress\Api\ClientAddressInterface` directly; a module that set a
+  `<preference>` for the removed interface sets it for that one instead.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added

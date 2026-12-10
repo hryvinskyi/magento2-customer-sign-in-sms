@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CustomerSignInSms\Test\Unit\Fake;
 
-use Hryvinskyi\CustomerSignInSms\Model\ClientAddressInterface;
+use Hryvinskyi\ClientAddress\Api\ClientAddressInterface;
 
 /**
  * The address of the client the test plays
@@ -26,7 +26,7 @@ class ClientAddressFake implements ClientAddressInterface
     /**
      * @inheritDoc
      */
-    public function get(): string
+    public function current(): string
     {
         return $this->address;
     }

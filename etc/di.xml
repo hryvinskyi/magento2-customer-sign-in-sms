@@ -12,8 +12,6 @@
                 type="Hryvinskyi\CustomerSignInSms\Model\SmsSettings"/>
     <preference for="Hryvinskyi\CustomerSignInSms\Model\CurrentStoreInterface"
                 type="Hryvinskyi\CustomerSignInSms\Model\CurrentStore"/>
-    <preference for="Hryvinskyi\CustomerSignInSms\Model\ClientAddressInterface"
-                type="Hryvinskyi\CustomerSignInSms\Model\RemoteClientAddress"/>
     <preference for="Hryvinskyi\CustomerSignInSms\Model\CodeTexterInterface"
                 type="Hryvinskyi\CustomerSignInSms\Model\CodeTexter"/>
     <preference for="Hryvinskyi\CustomerSignInSms\Model\SetupChallengesInterface"
