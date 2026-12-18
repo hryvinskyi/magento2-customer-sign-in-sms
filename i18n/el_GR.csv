@@ -31,3 +31,7 @@
 "We sent a code to %1.","Στείλαμε έναν κωδικό στο %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Όταν συνδέεστε με τον κωδικό πρόσβασής σας, θα στείλουμε έναν κωδικό με SMS σε αυτόν τον αριθμό για να ολοκληρωθεί η σύνδεση."
 "You already sign in with a text message. Remove that phone number first to add another.","Ήδη συνδέεστε με μήνυμα SMS. Αφαιρέστε πρώτα αυτόν τον αριθμό τηλεφώνου για να προσθέσετε άλλον."
+"Two-step verification","Επαλήθευση δύο βημάτων"
+"Send a code to your phone by text message, then enter it to sign in.","Στείλτε έναν κωδικό στο τηλέφωνό σας με SMS και, στη συνέχεια, εισαγάγετέ τον για να συνδεθείτε."
+"Use a text message instead","Χρήση μηνύματος SMS αντί γι' αυτό"
+"Didn't get the text message?","Δεν λάβατε το μήνυμα SMS;"

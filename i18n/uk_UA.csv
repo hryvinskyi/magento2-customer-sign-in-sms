@@ -31,3 +31,7 @@
 "We sent a code to %1.","Ми надіслали код на %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Коли ви входите за паролем, ми надсилатимемо на цей номер код текстовим повідомленням, щоб завершити вхід."
 "You already sign in with a text message. Remove that phone number first to add another.","Ви вже входите за текстовим повідомленням. Щоб додати інший номер, спершу видаліть цей номер телефону."
+"Two-step verification","Двоетапна перевірка"
+"Send a code to your phone by text message, then enter it to sign in.","Надішліть код на телефон текстовим повідомленням, а потім введіть його, щоб увійти."
+"Use a text message instead","Натомість використати текстове повідомлення"
+"Didn't get the text message?","Не отримали текстового повідомлення?"

@@ -31,3 +31,7 @@
 "We sent a code to %1.","Sheol muid cód chuig %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Nuair a shíníonn tú isteach le do phasfhocal, cuirfimid cód i dtéacs chuig an uimhir seo chun an síniú isteach a chur i gcrích."
 "You already sign in with a text message. Remove that phone number first to add another.","Síníonn tú isteach le téacsteachtaireacht cheana. Bain an uimhir ghutháin sin ar dtús chun ceann eile a chur leis."
+"Two-step verification","Fíorú dhá chéim"
+"Send a code to your phone by text message, then enter it to sign in.","Seol cód chuig do ghuthán i dtéacsteachtaireacht, ansin cuir isteach é chun síniú isteach."
+"Use a text message instead","Úsáid téacsteachtaireacht ina ionad sin"
+"Didn't get the text message?","Níor tháinig an téacsteachtaireacht?"

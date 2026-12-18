@@ -31,3 +31,7 @@
 "We sent a code to %1.","Vi sendte en kode til %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Når du logger inn med passordet ditt, sender vi en kode på tekstmelding til dette nummeret for å fullføre påloggingen."
 "You already sign in with a text message. Remove that phone number first to add another.","Du logger allerede inn med tekstmelding. Fjern det telefonnummeret først for å legge til et annet."
+"Two-step verification","Totrinnsbekreftelse"
+"Send a code to your phone by text message, then enter it to sign in.","Send en kode til telefonen din som tekstmelding, og skriv den inn for å logge inn."
+"Use a text message instead","Bruk en tekstmelding i stedet"
+"Didn't get the text message?","Fikk du ikke tekstmeldingen?"

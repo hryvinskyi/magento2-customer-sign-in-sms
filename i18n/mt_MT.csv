@@ -31,3 +31,7 @@
 "We sent a code to %1.","Bgħatna kodiċi lil %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Meta tidħol bil-password tiegħek, nibagħtu kodiċi bit-test lil dan in-numru biex tikkompleta d-dħul."
 "You already sign in with a text message. Remove that phone number first to add another.","Diġà tidħol b'messaġġ tat-test. Neħħi dak in-numru tat-telefon l-ewwel biex iżżid ieħor."
+"Two-step verification","Verifika f'żewġ passi"
+"Send a code to your phone by text message, then enter it to sign in.","Ibgħat kodiċi lit-telefon tiegħek b'messaġġ tat-test, imbagħad daħħlu biex tidħol."
+"Use a text message instead","Uża messaġġ tat-test minflok"
+"Didn't get the text message?","Ma wasalx il-messaġġ tat-test?"

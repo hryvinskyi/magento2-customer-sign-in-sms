@@ -16,6 +16,10 @@
                 <arguments>
                     <argument name="view_model" xsi:type="object">Hryvinskyi\CustomerSignInFrontend\ViewModel\Pending</argument>
                     <argument name="section_view_model" xsi:type="object">Hryvinskyi\CustomerSignInSms\ViewModel\PhoneSection</argument>
+                    <argument name="panel_code" xsi:type="string">text-message</argument>
+                    <argument name="sort_order" xsi:type="number">30</argument>
+                    <argument name="switch_label" xsi:type="string" translate="true">Use a text message instead</argument>
+                    <argument name="fallback_prompt" xsi:type="string" translate="true">Didn't get the text message?</argument>
                 </arguments>
             </block>
         </referenceContainer>

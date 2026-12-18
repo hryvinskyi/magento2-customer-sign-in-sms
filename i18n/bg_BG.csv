@@ -31,3 +31,7 @@
 "We sent a code to %1.","Изпратихме код на %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Когато влезете с паролата си, ще изпратим код с текстово съобщение на този номер, за да завършите влизането."
 "You already sign in with a text message. Remove that phone number first to add another.","Вече влизате с текстово съобщение. Първо премахнете този телефонен номер, за да добавите друг."
+"Two-step verification","Потвърждаване в две стъпки"
+"Send a code to your phone by text message, then enter it to sign in.","Изпратете код на телефона си с текстово съобщение, след което го въведете, за да влезете."
+"Use a text message instead","Използвайте текстово съобщение вместо това"
+"Didn't get the text message?","Не получихте текстовото съобщение?"

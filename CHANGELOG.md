@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-18
+
+### Changed
+- The text message's part of the second-step page is a panel of **Two-step verification**, after a passkey and an authenticator app (`sort_order` 30) (with
+  `hryvinskyi/magento2-customer-sign-in-frontend` 1.2, now required), with the heading **Two-step verification** and
+  `Send a code to your phone by text message, then enter it to sign in.` above the phone. Under it,
+  **Didn't get the text message?**; from another panel, **Use a text message instead** opens it. A customer without a
+  phone gets no panel.
+
 ## [1.1.0] - 2026-12-10
 
 ### Changed

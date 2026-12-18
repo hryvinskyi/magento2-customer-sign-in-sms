@@ -31,3 +31,7 @@
 "We sent a code to %1.","Išsiuntėme kodą į %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Kai prisijungsite su slaptažodžiu, į šį numerį atsiųsime kodą tekstine žinute prisijungimui užbaigti."
 "You already sign in with a text message. Remove that phone number first to add another.","Jau prisijungiate tekstine žinute. Norėdami pridėti kitą, pirmiausia pašalinkite tą telefono numerį."
+"Two-step verification","Patvirtinimas dviem veiksmais"
+"Send a code to your phone by text message, then enter it to sign in.","Gaukite kodą į telefoną tekstine žinute ir įveskite jį, kad prisijungtumėte."
+"Use a text message instead","Vietoj to naudoti tekstinę žinutę"
+"Didn't get the text message?","Negavote tekstinės žinutės?"

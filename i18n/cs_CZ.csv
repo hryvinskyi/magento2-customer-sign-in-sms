@@ -31,3 +31,7 @@
 "We sent a code to %1.","Poslali jsme kód na %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Když se přihlásíte heslem, pošleme na toto číslo textovou zprávou kód pro dokončení přihlášení."
 "You already sign in with a text message. Remove that phone number first to add another.","Už se přihlašujete textovou zprávou. Nejprve odeberte toto telefonní číslo, abyste mohli přidat jiné."
+"Two-step verification","Dvoufázové ověření"
+"Send a code to your phone by text message, then enter it to sign in.","Pošlete si kód do telefonu textovou zprávou a pak ho zadejte pro přihlášení."
+"Use a text message instead","Použít místo toho textovou zprávu"
+"Didn't get the text message?","Nepřišla vám textová zpráva?"

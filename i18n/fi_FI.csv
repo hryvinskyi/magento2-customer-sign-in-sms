@@ -31,3 +31,7 @@
 "We sent a code to %1.","Lähetimme koodin numeroon %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Kun kirjaudut salasanallasi, lähetämme tähän numeroon tekstiviestillä koodin kirjautumisen viimeistelemiseksi."
 "You already sign in with a text message. Remove that phone number first to add another.","Kirjaudut jo tekstiviestillä. Poista ensin kyseinen puhelinnumero, jos haluat lisätä toisen."
+"Two-step verification","Kaksivaiheinen vahvistus"
+"Send a code to your phone by text message, then enter it to sign in.","Lähetä puhelimeesi koodi tekstiviestinä ja kirjaudu sisään antamalla se."
+"Use a text message instead","Käytä sen sijaan tekstiviestiä"
+"Didn't get the text message?","Eikö tekstiviesti tullut?"

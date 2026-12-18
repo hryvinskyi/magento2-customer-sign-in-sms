@@ -31,3 +31,7 @@
 "We sent a code to %1.","Kodo smo poslali na %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Ko se prijavite z geslom, bomo na to številko poslali kodo v besedilnem sporočilu, s katero dokončate prijavo."
 "You already sign in with a text message. Remove that phone number first to add another.","Že se prijavljate z besedilnim sporočilom. Za dodajanje druge številke najprej odstranite to telefonsko številko."
+"Two-step verification","Preverjanje v dveh korakih"
+"Send a code to your phone by text message, then enter it to sign in.","Pošljite si kodo na telefon z besedilnim sporočilom in jo nato vnesite za prijavo."
+"Use a text message instead","Namesto tega uporabi besedilno sporočilo"
+"Didn't get the text message?","Niste prejeli besedilnega sporočila?"

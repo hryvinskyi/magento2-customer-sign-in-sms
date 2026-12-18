@@ -31,3 +31,7 @@
 "We sent a code to %1.","Am trimis un cod la %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Când vă autentificați cu parola, vă vom trimite un cod prin mesaj text la acest număr pentru a finaliza autentificarea."
 "You already sign in with a text message. Remove that phone number first to add another.","Vă autentificați deja prin mesaj text. Eliminați mai întâi acel număr de telefon pentru a adăuga altul."
+"Two-step verification","Verificare în doi pași"
+"Send a code to your phone by text message, then enter it to sign in.","Trimiteți un cod pe telefon prin mesaj text, apoi introduceți-l pentru a vă autentifica."
+"Use a text message instead","Folosiți în schimb un mesaj text"
+"Didn't get the text message?","Nu ați primit mesajul text?"

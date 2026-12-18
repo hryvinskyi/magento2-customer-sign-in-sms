@@ -31,3 +31,7 @@
 "We sent a code to %1.","Saatsime koodi numbrile %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Kui logite sisse oma parooliga, saadame sisselogimise lõpuleviimiseks sellele numbrile koodi tekstisõnumina."
 "You already sign in with a text message. Remove that phone number first to add another.","Te logite juba sisse tekstisõnumiga. Teise lisamiseks eemaldage esmalt see telefoninumber."
+"Two-step verification","Kaheastmeline kinnitamine"
+"Send a code to your phone by text message, then enter it to sign in.","Saatke tekstisõnumiga oma telefonile kood ja sisestage see sisselogimiseks."
+"Use a text message instead","Kasuta selle asemel tekstisõnumit"
+"Didn't get the text message?","Tekstisõnumit ei tulnud?"

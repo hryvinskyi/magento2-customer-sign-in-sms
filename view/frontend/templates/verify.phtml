@@ -6,7 +6,7 @@
  */
 
 /**
- * The text message part of the second-step page: for each phone of the waiting customer, a button that texts a code
+ * The text message panel of the second-step page: for each phone of the waiting customer, a button that texts a code
  * and the form that enters it
  *
  * Shown whenever the waiting customer has a phone, whether the method is switched on or not.
@@ -24,7 +24,14 @@ if (!$pending instanceof Pending || !$section instanceof PhoneSection) {
     return;
 }
 $phones = $pending->getFactorsOfMethod($section->getMethodCode());
+if ($phones === []) {
+    return;
+}
 ?>
+<h1 class="customer-signin-verify-title"><?= $escaper->escapeHtml(__('Two-step verification')) ?></h1>
+<p class="customer-signin-verify-intro">
+    <?= $escaper->escapeHtml(__('Send a code to your phone by text message, then enter it to sign in.')) ?>
+</p>
 <?php foreach ($phones as $phone): ?>
     <?php $fieldId = 'customer-signin-sms-code-' . $phone->getFactorId(); ?>
     <div class="block customer-signin-verify-sms">

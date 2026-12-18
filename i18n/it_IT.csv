@@ -31,3 +31,7 @@
 "We sent a code to %1.","Abbiamo inviato un codice a %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Quando accedi con la password, invieremo un codice via messaggio di testo a questo numero per completare l'accesso."
 "You already sign in with a text message. Remove that phone number first to add another.","Accedi già con un messaggio di testo. Rimuovi prima quel numero di telefono per aggiungerne un altro."
+"Two-step verification","Verifica in due passaggi"
+"Send a code to your phone by text message, then enter it to sign in.","Ricevi un codice sul telefono tramite messaggio di testo, poi inseriscilo per accedere."
+"Use a text message instead","Usa invece un messaggio di testo"
+"Didn't get the text message?","Non hai ricevuto il messaggio di testo?"

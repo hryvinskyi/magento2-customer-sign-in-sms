@@ -23,7 +23,7 @@ Sending the code and adding the phone need a recent sign-in (`hryvinskyi/magento
 
 ### Sign in with a text message
 
-After the password or the email code, the **Finish signing in** page shows a **Text message** part for the phone: the button **Send a code to <masked number>**, the field **Code from the text message** and the button **Sign in**. The text reads `<code> is your <store name> sign-in code.` A customer without the phone uses a recovery code on the same page.
+After the password or the email code, the **Two-step verification** page has a text message panel for the phone: `Send a code to your phone by text message, then enter it to sign in.`, the button **Send a code to <masked number>**, the field **Code from the text message** and the button **Sign in**. The text reads `<code> is your <store name> sign-in code.` When the customer also has a passkey or an authenticator app, the page opens on that panel. Under it, **Didn't get the text message?** leads to the customer's other ways, such as **Use a recovery code instead**; from another panel, **Use a text message instead** comes back to this one.
 
 ### Remove the phone
 
@@ -39,12 +39,12 @@ After the password or the email code, the **Finish signing in** page shows a **T
 | `Enter the code from the text message.` | The code form was sent empty. |
 | `Too many text messages were requested. Try again later.` | More than 5 texts to one customer, or 20 from one client address, in an hour. |
 | `Text messages cannot be sent right now. Try again later.` | The store's transport refused the text while adding a phone. |
-| `Text messages cannot be sent right now. Choose another way to sign in.` | The store's transport refused the text on **Finish signing in**. |
+| `Text messages cannot be sent right now. Choose another way to sign in.` | The store's transport refused the text on **Two-step verification**. |
 | `You already sign in with a text message. Remove that phone number first to add another.` | **Add a phone number** for a customer who has a phone. |
 | `Text message sign-in is not available.` | **Add a phone number** while the method is switched off for the website. |
 | `A code cannot be texted for this sign-in.` | A text requested for a method that is not this customer's phone. |
 
-A wrong code on **Finish signing in** shows that page's own messages, listed in the README of `hryvinskyi/magento2-customer-sign-in-frontend`.
+A wrong code on **Two-step verification** shows that page's own messages, listed in the README of `hryvinskyi/magento2-customer-sign-in-frontend`.
 
 ## Configuration
 
@@ -59,29 +59,29 @@ The transport is chosen in **Stores** > **Settings** > **Configuration** > **Gen
 
 ### When it is switched off
 
-On that website a customer cannot add a phone: the section is hidden from a customer who has none, and **Add a phone number** is refused. A customer who already added a phone still sees it in the section, can remove it, and is still asked for a texted code on **Finish signing in**. The texts still go out through the transport.
+On that website a customer cannot add a phone: the section is hidden from a customer who has none, and **Add a phone number** is refused. A customer who already added a phone still sees it in the section, can remove it, and is still asked for a texted code on **Two-step verification**. The texts still go out through the transport.
 
 ## Security behaviour
 
 - **Codes.** Six digits, 5 entries each, valid for **Code Lifetime (minutes)**. A code texted for the second step answers only for the phone it was texted to.
 - **Texts per hour.** At most 5 texts to one customer and 20 from one client address in any hour, for adding a phone and for signing in together. The client's address is the one the header named under **Stores > Configuration > General > Web > Visitor Address > Visitor Address Header** holds, or, with no header named, the one Magento resolves (see `hryvinskyi/magento2-client-address`).
 - **A text that fails.** When the transport cannot send, no code that works is kept, and the customer reads that text messages cannot be sent.
-- **Wrong codes at sign-in.** The attempts and the hourly limit of **Finish signing in** apply (**Second Step Attempts**, **Wrong Second Step Entries per Hour** under **Sign-in Methods** > **General**).
+- **Wrong codes at sign-in.** The attempts and the hourly limit of **Two-step verification** apply (**Second Step Attempts**, **Wrong Second Step Entries per Hour** under **Sign-in Methods** > **General**).
 - **The number.** The full number is stored in E.164 with the phone; the pages, the texts' confirmations and the admin tab show it masked. It is deleted with the phone, and so with the customer.
 
 ## Limits
 
-- **No real transport ships.** **Log file (development only)** writes each text to `var/log/sms.log` in developer mode only, and refuses every text in any other mode. With it, adding a phone fails with `Text messages cannot be sent right now. Try again later.`, and a customer who already has a phone gets no code on **Finish signing in** and finishes with a recovery code.
+- **No real transport ships.** **Log file (development only)** writes each text to `var/log/sms.log` in developer mode only, and refuses every text in any other mode. With it, adding a phone fails with `Text messages cannot be sent right now. Try again later.`, and a customer who already has a phone gets no code on **Two-step verification** and finishes with a recovery code.
 - **One phone per customer.**
 - **Only the password sign-in and the email code ask for the phone.** A module that signs a customer in without the platform's password check opens the session with no second step. Customer tokens of the REST and GraphQL APIs are refused for a customer with a phone (see `hryvinskyi/magento2-customer-sign-in`).
 - **Codes stay stored after an account is deleted, for up to 24 hours.** They hold no number, are hashed and bound to the customer or the phone, and the daily clean-up of `hryvinskyi/magento2-verification-code` deletes them.
-- **Hyvä themes are not supported.** The section, the setup page and the second-step part are Luma templates.
+- **Hyvä themes are not supported.** The section, the setup page and the second-step panel are Luma templates.
 
 ## Requirements
 
 - Magento Open Source or Adobe Commerce 2.4.x with a Luma-based theme. The suite is built and tested on 2.4.9.
 - PHP 8.1 to 8.5.
-- `hryvinskyi/magento2-customer-sign-in` ^1.1, `-customer-sign-in-api` and `-customer-sign-in-frontend` ^1.0, `hryvinskyi/magento2-sms` ^1.0, `hryvinskyi/magento2-verification-code` ^1.0, `hryvinskyi/magento2-rate-limit` ^1.1 and `hryvinskyi/magento2-client-address` ^1.1.
+- `hryvinskyi/magento2-customer-sign-in` ^1.1, `-customer-sign-in-api` ^1.0, `-customer-sign-in-frontend` ^1.2, `hryvinskyi/magento2-sms` ^1.0, `hryvinskyi/magento2-verification-code` ^1.0, `hryvinskyi/magento2-rate-limit` ^1.1 and `hryvinskyi/magento2-client-address` ^1.1.
 - An SMS transport module for `hryvinskyi/magento2-sms`, for production use.
 - The platform's Config, Customer and Store modules.
 
@@ -108,7 +108,7 @@ bin/magento cache:flush
 
 `<transport_code>` is the code of the installed transport module's transport. On a development copy in developer mode, `log` writes the texts to `var/log/sms.log`.
 
-Verify on the storefront: sign in as a customer and open **Sign-in & Security**. The **Text message** section shows **Add a phone number**. Add a phone, sign out, sign in with the password, and click **Send a code to …** on **Finish signing in**: the text arrives (or, with `log`, a line is written to `var/log/sms.log`).
+Verify on the storefront: sign in as a customer and open **Sign-in & Security**. The **Text message** section shows **Add a phone number**. Add a phone, sign out, sign in with the password, and click **Send a code to …** on **Two-step verification**: the text arrives (or, with `log`, a line is written to `var/log/sms.log`).
 
 ## Registrations
 
@@ -116,7 +116,7 @@ Verify on the storefront: sign in as a customer and open **Sign-in & Security**.
 |---|---|
 | Method pool | Item `sms` in the `methods` argument of `Hryvinskyi\CustomerSignIn\Model\MethodPool`, global `etc/di.xml`: `Model\SmsMethod`, roles `Verification` and `Enforcement`. |
 | Storefront route | Added to frontName `customersignin` before `Hryvinskyi_CustomerSignInFrontend`: `sms/setup` (GET), `sms/sendsetup` (POST, `phone`), `sms/confirmsetup` (POST, `code`), `sms/send` (POST, `factor_id`), `sms/verify` (POST, `factor_id` and `code`). Every POST carries the form key. |
-| Layout | `customersignin_sms_setup` (the setup page, `cacheable="false"`); `customer.signin.security.sms` in `customer.signin.security.sections`; `customer.signin.verify.sms` in `customer.signin.verify.methods`. |
+| Layout | `customersignin_sms_setup` (the setup page, `cacheable="false"`); `customer.signin.security.sms` in `customer.signin.security.sections`; `customer.signin.verify.sms` in `customer.signin.verify.methods`, with the panel arguments `panel_code` `text-message`, `switch_label` **Use a text message instead** and `fallback_prompt` **Didn't get the text message?**. |
 | Table | `hryvinskyi_customer_sign_in_sms`: the number of each phone factor in E.164, deleted with its factor. |
 | Verification codes | Purposes `customer_sign_in_sms_setup` (adding a phone) and `customer_sign_in_sms` (the second step), 6 digits, 5 entries. |
 | Rate-limit buckets | `customer_sign_in_sms_customer` (5 per hour) and `customer_sign_in_sms_client` (20 per hour), sliding windows. |

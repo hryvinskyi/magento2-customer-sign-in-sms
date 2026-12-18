@@ -31,3 +31,7 @@
 "We sent a code to %1.","We hebben een code naar %1 gestuurd."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Wanneer u inlogt met uw wachtwoord, sturen we een code per sms naar dit nummer om het inloggen te voltooien."
 "You already sign in with a text message. Remove that phone number first to add another.","U logt al in met een sms-bericht. Verwijder eerst dat telefoonnummer om een ander toe te voegen."
+"Two-step verification","Verificatie in twee stappen"
+"Send a code to your phone by text message, then enter it to sign in.","Laat een code per sms naar uw telefoon sturen en voer die in om in te loggen."
+"Use a text message instead","In plaats daarvan een sms-bericht gebruiken"
+"Didn't get the text message?","Geen sms-bericht ontvangen?"

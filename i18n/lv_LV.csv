@@ -31,3 +31,7 @@
 "We sent a code to %1.","Mēs nosūtījām kodu uz %1."
 "When you sign in with your password, we will text a code to this number to finish signing in.","Kad pierakstīsities ar paroli, mēs nosūtīsim kodu īsziņā uz šo numuru, lai pabeigtu pierakstīšanos."
 "You already sign in with a text message. Remove that phone number first to add another.","Jūs jau pierakstāties ar īsziņu. Lai pievienotu citu numuru, vispirms noņemiet šo tālruņa numuru."
+"Two-step verification","Divpakāpju verifikācija"
+"Send a code to your phone by text message, then enter it to sign in.","Nosūtiet kodu uz tālruni īsziņā un pēc tam ievadiet to, lai pierakstītos."
+"Use a text message instead","Tā vietā izmantot īsziņu"
+"Didn't get the text message?","Nesaņēmāt īsziņu?"
